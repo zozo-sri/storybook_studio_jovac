@@ -221,7 +221,11 @@ The project demonstrates practical implementation of:
 
 **JOVAC Project – GLA University**
 
-Developed by **Mahi Srivastava**
+Developed by 
+**Mahi Srivastava
+Manoj
+Manish Saini
+Manish Kumar**
 
 ---
 
