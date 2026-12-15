@@ -3,6 +3,7 @@
 **Storybook Studio** is an AI-powered children's storybook creation platform that transforms creative ideas into personalized stories. It allows users to generate stories with AI, explore illustrations, and export their creations as PDF books.
 
 🌐 **Live Demo:** https://storytellerai1.netlify.app
+      Demo Password: Mahi@12
 
 📦 **GitHub Repository:** https://github.com/zozo-sri/storybook_studio_jovac
 
