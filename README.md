@@ -1,62 +1,145 @@
-# Storybook Studio
+# 📚 Storybook Studio – AI-Powered Children's Book Creator
 
-**Personalized Children's Book Creator — Python + React**
+**Storybook Studio** is an AI-powered children's storybook creation platform that transforms creative ideas into personalized stories. It allows users to generate stories with AI, explore illustrations, and export their creations as PDF books.
 
-A complete, local single-user college project based on the supplied presentation. Enter a fictional hero nickname, age, interests, theme, moral value, outfit color, style and length. The system creates a story, extracts a visual scene for every chapter, creates illustrations, compiles an interactive book, saves it in SQLite and exports a printable PDF.
+🌐 **Live Demo:** https://storytellerai1.netlify.app
 
-## 1. Quick start (Windows, no Node.js needed)
+📦 **GitHub Repository:** https://github.com/zozo-sri/storybook_studio_jovac
 
-Prerequisite: Python 3.10–3.13 installed (select “Add Python to PATH” in the installer). Internet is required initially to install Python packages. The included **prebuilt React 18 frontend** is served by Python itself, so you do not need npm or Node.js for the normal demo.
+---
 
-1. Extract the ZIP. Open the `storybook-studio-groq` folder in VS Code.
-2. Open **Terminal → New Terminal**. Ensure the terminal is in the folder containing `requirements.txt`.
-3. Run these commands (Windows PowerShell or Command Prompt):
+## ✨ Features
 
-```powershell
-py -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+- **AI Story Generation:** Create personalized children's stories using AI.
+- **Multiple AI Providers:** Supports Groq and OpenAI provider configurations.
+- **Story Illustrations:** Generate and manage illustrations for storybooks.
+- **PDF Export:** Export completed storybooks as PDF files.
+- **Book Library:** View and manage previously generated books.
+- **AI Provider Testing:** Test the configured AI provider.
+- **Offline Mode:** Supports the project's offline functionality without requiring AI consent.
+- **Child-Friendly Experience:** Designed around creative storytelling and age-appropriate content.
+
+## 🛠️ Tech Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, Vite, CSS |
+| Backend | Python, FastAPI |
+| AI Integration | Groq API, OpenAI API |
+| Data Storage | SQLite |
+| PDF Generation | ReportLab |
+| Image Processing | Pillow |
+| API Communication | HTTPX |
+| Deployment | Netlify (frontend) |
+
+## 🏗️ Project Architecture
+
+The project follows a frontend-backend architecture.
+
+1. **Frontend:** React provides the user interface and communicates with backend API endpoints.
+2. **Backend:** FastAPI handles story generation, AI integration, book management, and PDF exports.
+3. **AI Layer:** Groq or OpenAI processes story-generation requests.
+4. **Storage Layer:** SQLite stores book-related data.
+5. **Export Layer:** ReportLab generates downloadable PDF storybooks.
+
+## 📁 Project Structure
+
+```text
+storybook_studio_jovac/
+│
+├── storybook-studio-groq/
+│   ├── backend/
+│   │   ├── main.py
+│   │   ├── ai_config.py
+│   │   ├── catalog.py
+│   │   ├── illustration.py
+│   │   ├── models.py
+│   │   ├── pdf_export.py
+│   │   ├── storage.py
+│   │   └── story.py
+│   │
+│   ├── frontend/
+│   │   ├── src/
+│   │   │   ├── main.jsx
+│   │   │   └── styles.css
+│   │   ├── dist/
+│   │   ├── package.json
+│   │   └── vite.config.js
+│   │
+│   ├── tests/
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── requirements.txt
+│   └── README.md
+│
+└── README.md
 ```
 
-4. Open **http://127.0.0.1:8000** in Chrome or Edge.
-5. Enter a fictional nickname (e.g. Aarav), age 7, Space, Science, Kindness and 4 story pages. Select Offline demo or configure Groq and check adult consent, then click **Create my storybook**. Read the book, use the Previous/Next controls, download its PDF or find it in My library.
-6. Press Ctrl+C in the terminal to stop the server. Restart with the third command; saved books remain available.
+## ⚙️ Installation and Setup
 
-On macOS/Linux use `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt`, then `.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000`.
+### 1. Clone the Repository
 
-If `py` is not recognized on Windows, try `python` in the first command. If port 8000 is occupied, choose another port and open that URL. No API key is required for the default demo.
-
-## 2. Groq integration and automatic offline fallback (v3)
-
-Groq is the default provider. The project uses its OpenAI-compatible HTTP chat endpoint with httpx; no OpenAI account, key, SDK or credits are required for Groq mode. The default story model is `openai/gpt-oss-20b` hosted by Groq, and the moderation model is `openai/gpt-oss-safeguard-20b`. Both are configurable.
-
-### Configure from the VS Code terminal (no double-click required)
-
-After extracting the ZIP and installing requirements, run:
-
-```powershell
-.venv\Scripts\python.exe configure_ai.py
+```bash
+git clone https://github.com/zozo-sri/storybook_studio_jovac.git
+cd storybook_studio_jovac/storybook-studio-groq
 ```
 
-Paste your Groq key (starts with `gsk_`) and press Enter. Input is hidden. The script saves it locally in `.env` and selects Groq automatically. Alternatively copy `.env.example` to `.env` and set `GROQ_API_KEY` directly. Never share this file or commit it to Git. Get/manage keys at https://console.groq.com/keys.
+### 2. Backend Setup
 
-Start the server using the command in section 1. Open the website, under **03 Make it theirs**, and click **Test AI API**. A successful real request displays the provider (`groq`), returned model, response ID and token usage. This test checks text generation only; generating a book also checks moderation and printable layout.
+Create and activate a virtual environment:
 
-- **Auto (AI + offline fallback):** attempts Groq text first; if unavailable or validation/moderation fails, generates an English book offline and displays the reason.
-- **AI required (no text fallback):** proves the book text came from the selected provider. Errors are shown instead of substituting offline text. Also supports Spanish.
-- **Offline demo:** Python story templates and illustrations; no API calls. Works without internet after dependencies are installed.
+```bash
+python -m venv venv
+```
 
-Groq mode uses Python Pillow illustrations, not AI-generated images. It never calls OpenAI's image or moderation endpoints. The story generation and safety classification are separate Groq requests, and either can hit Groq limits. Generated stories must be reviewed by an adult before sharing with children. The reader identifies Groq stories, the model, story-generation response ID and story-generation tokens (not including the separate moderation request). Offline fallback is clearly labeled. Check your actual Groq limits at https://console.groq.com/settings/limits. No quota limits are bypassed.
+For Windows:
 
-Optional legacy OpenAI provider: install `python -m pip install -r requirements-openai.txt` using the same Python environment as the server, then run `configure_ai.py` with an `sk-` key. This selects OpenAI; the old optional AI illustration feature becomes available. To return to Groq, run the script again with your Groq key or set `AI_PROVIDER=groq` in `.env`.
+```bash
+venv\Scripts\activate
+```
 
-To preserve saved books, stop the previous server and copy its `data` folder into the new project. Do not copy the old frontend bundle. Configuration is loaded from the project `.env` on each request; refresh the website after changing it.
+Install dependencies:
 
-Official reference: https://console.groq.com/docs/openai and https://console.groq.com/docs/content-moderation. Live requests require your own key; the supplied tests use simulated HTTP responses. This remains a local single-user prototype.
+```bash
+pip install -r requirements.txt
+```
 
-## 3. Developer workflow (editable React source)
+### 3. Configure Environment Variables
 
-The ZIP includes both JSX/CSS source and a working prebuilt bundle. If you want to modify the UI, install Node.js 20+ (or a current supported version). In a second terminal:
+Create a `.env` file using `.env.example` as a reference.
+
+```env
+AI_PROVIDER=groq
+
+GROQ_API_KEY=your_groq_api_key
+GROQ_TEXT_MODEL=openai/gpt-oss-20b
+GROQ_MODERATION_MODEL=openai/gpt-oss-safeguard-20b
+
+OPENAI_API_KEY=
+OPENAI_TEXT_MODEL=gpt-4o-mini
+OPENAI_IMAGE_MODEL=gpt-image-1
+OPENAI_MODERATION_MODEL=omni-moderation-latest
+```
+
+**Important:** Never upload your `.env` file or API keys to GitHub. Keep API credentials on the backend server.
+
+### 4. Start the Backend
+
+From the project root, run:
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+The backend should be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+### 5. Frontend Setup
+
+Open another terminal:
 
 ```bash
 cd frontend
@@ -64,107 +147,82 @@ npm install
 npm run dev
 ```
 
-Keep the Python server on port 8000. Open `http://127.0.0.1:5173`; Vite proxies `/api` to Python. Once you finish editing, run `npm run build` in the frontend folder, then restart Python to serve the updated `dist/`.
+Vite will display the local development URL in the terminal.
 
-The provided prebuilt distribution uses React/React DOM 18.2.0 and Scheduler 0.23.0 with their MIT notices (`frontend/dist/THIRD_PARTY_LICENSES.txt`). It was bundled from locally available production modules with JSX transpilation because the npm registry was not accessible in the build environment. The normal Vite source build is supplied but `npm install`/`npm run build` could not be executed here. No downloaded package folders or secrets are included.
+## 🔌 API Endpoints
 
-## 4. System architecture
-
-```text
-React UI (user profile, themes, preview, reader, library)
-                 | JSON over HTTP
-                 v
-FastAPI + Pydantic (validation and orchestration)
-                 |
-                 v
-Personalization -> age profile -> prompt / curated story engine
-                 |
-                 v
-Story pages -> structured scene extraction
-                 |
-                 v
-OpenAI Images API (optional) OR Pillow illustration engine (offline)
-                 |
-                 v
-Book compilation -> SQLite (metadata, story and image bytes)
-                 |
-                 v
-Digital reader + PDF generation (ReportLab)
-```
-
-This implements the architecture on presentation slides 5–8 with React replacing the suggested Streamlit/HTML frontend and SQLite added for the local library.
-
-## 5. Source files
-
-```text
-storybook-studio-groq/
-├── backend/
-│   ├── main.py          # FastAPI routes and generation pipeline
-│   ├── models.py        # Pydantic input validation
-│   ├── catalog.py       # Themes, values, interest choices
-│   ├── story.py         # Personalization, prompts, story logic, scenes
-│   ├── illustration.py  # Pillow artwork and optional AI image generation
-│   ├── storage.py       # SQLite persistence and deletion
-│   └── pdf_export.py    # Print-ready PDF generation
-├── frontend/
-│   ├── src/main.jsx     # React interface, state, forms and reader
-│   ├── src/styles.css   # Responsive design
-│   ├── public/hero.png  # Example illustration drawn in Python
-│   ├── dist/            # Prebuilt React app (served by FastAPI)
-│   ├── package.json     # React/Vite dependencies
-│   └── vite.config.js   # Local development proxy
-├── tests/test_project.py
-├── .env.example
-├── requirements.txt
-├── requirements-dev.txt
-└── README.md
-```
-
-`data/books.sqlite3` is created automatically. No database installation is necessary.
-
-## 6. REST API and database
-
-Interactive Swagger API docs: http://127.0.0.1:8000/docs
-
-| Method | Endpoint | Purpose |
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/health` | Health check |
-| GET | `/api/options` | Form choices, AI provider and key availability |
-| POST | `/api/ai/test` | Real text API connectivity test |
-| POST | `/api/books` | Generate and save a book |
-| GET | `/api/books` | List the local library |
-| GET | `/api/books/{id}` | Read a saved book |
-| GET | `/api/books/{id}/images/{page}` | PNG cover (0) or chapter illustration (1 onward) |
-| GET | `/api/books/{id}/pdf` | Printable PDF |
-| DELETE | `/api/books/{id}` | Delete a book and its images |
+| POST | `/api/books` | Generate a storybook |
+| POST | `/api/ai/test` | Test the AI provider |
+| GET | `/api/options` | Retrieve available options |
+| GET | `/api/books` | Retrieve saved books |
+| GET | `/api/books/{id}` | Retrieve a specific book |
+| GET | `/api/books/{id}/...` | Access book-related resources |
+| DELETE | `/api/books/{id}` | Delete a book |
 
-Example POST body:
+The exact image and PDF resource routes are defined by the backend implementation.
 
-```json
-{"name":"Aarav","age":7,"theme":"Space","moral":"Kindness","interests":["Science"],"color":"Purple","style":"Paper cut","pages":4,"mode":"offline","language":"English","consent":false}
-```
+## 🚀 Deployment
 
-SQLite stores `books(id, payload, created)` and `images(book_id, page, content)`. Foreign keys cascade image deletion when the book is deleted.
+### Frontend – Netlify
 
-## 7. Testing and demonstration
+The frontend demo is deployed on Netlify.
+
+**Live Website:** https://storytellerai1.netlify.app
+
+### Backend – FastAPI
+
+The FastAPI backend must run on a Python-compatible hosting platform. The frontend needs to communicate with the deployed backend API.
+
+A production deployment also requires appropriate backend environment variables, persistent storage, and restricted CORS configuration.
+
+**Note:** The Netlify frontend URL alone does not establish that the FastAPI backend is deployed or connected.
+
+## 🔐 Security Considerations
+
+- Store Groq and OpenAI API keys only in backend environment variables.
+- Never expose secret API keys in frontend code.
+- Use HTTPS for production communication.
+- Restrict CORS to authorized frontend origins.
+- Validate incoming API requests.
+- Protect book-management and AI-generation endpoints with authentication before sharing a restricted demo.
+- Apply rate limiting to prevent API abuse.
+- Use persistent and appropriately protected storage for production data.
+
+**Demo access:** Invite-only authentication and user-specific access controls must be implemented and tested before treating this application as a private demo.
+
+## 🧪 Testing
+
+The project includes tests for AI integration and application functionality.
+
+Run the test suite from the project root:
 
 ```bash
-python -m pip install -r requirements-dev.txt
-python -m pytest -q
+pytest tests/ -v
 ```
 
-51 backend tests passed: the 40 original/hybrid tests and 11 new Groq tests using mocked HTTP responses for the actual adapter. Tests cover provider URL and authentication header, structured story responses, moderation, provenance, missing keys, quota/rate limits, invalid keys, service errors, offline operation, PDF export and storage. The updated frontend was transpiled and passed JavaScript syntax validation. Live Groq requests and the updated UI in a browser were not tested in this environment. Use Test AI API and AI required mode locally to confirm real access.
+## 🎯 Project Objective
 
-## 8. Academic explanation / viva
+The objective of Storybook Studio is to combine artificial intelligence with creative storytelling and make personalized children's book creation more accessible.
 
-**Why Python?** Python orchestrates the entire pipeline: validating the request, personalizing the reading level, generating story text, extracting scenes, creating images, persisting books, and compiling PDFs.
+The project demonstrates practical implementation of:
 
-**Why React?** React components manage form state, previews, library state, page navigation and asynchronous API calls without reloading the website.
+- Full-stack web development
+- REST API development using FastAPI
+- Generative AI integration
+- Environment-based API configuration
+- Database management
+- PDF generation
+- Frontend-backend communication
+- Application deployment
 
-**Where is NLP used?** The AI path uses a language-model prompt for personalized age-appropriate text and structured scene descriptions. The offline path uses rule-based text generation and scene metadata; it is not a trained NLP model.
+## 👩‍💻 Developed As
 
-**Why FastAPI?** It exposes JSON APIs, validates inputs with Pydantic, and automatically provides API documentation. **Why SQLite?** It persists books and illustrations without installing a separate database server. **Why ReportLab?** It compiles text and images into a cover, chapter pages, and an ending page.
+**JOVAC Project – GLA University**
 
-## 9. Scope and child privacy
+Developed by **Mahi Srivastava**
 
-This is a local, single-user prototype intended for a parent/teacher or college demonstration, not a public production child-facing service. No sign-in, payment system or public hosting is included. The app collects only a fictional nickname (English letters), age and curated preferences, not photos, addresses or contact details. The local database is not encrypted. Keep the service bound to `127.0.0.1`; do not expose it to the internet without authentication, authorization, rate limits, data retention and privacy controls. Adult review is needed even after automated moderation. AI-mode preferences go to an external provider; deleting local books does not delete provider records. The offline scenes use stylized theme/beat-based pictures rather than a full semantic image model. PDF rendering uses Latin-script fonts (English and Spanish only).
+---
+
+*Turning imagination into stories, one page at a time.*
